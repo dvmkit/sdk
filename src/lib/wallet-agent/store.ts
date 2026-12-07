@@ -21,7 +21,7 @@ export const WALLET_VERSION = 9 as const;
 export const RECENT_SPENDS_CAP = 10;
 
 /** Used when wallet.mints is empty; configured alternatives remain available. */
-export const DEFAULT_AGENT_MINT_URL = "https://mint.coinos.io" as const;
+export const DEFAULT_AGENT_MINT_URL = "https://mint.macadamia.cash" as const;
 
 /** Persisted proof with issuing mint and independent NUT-11 lock authority. */
 export interface AgentProof {

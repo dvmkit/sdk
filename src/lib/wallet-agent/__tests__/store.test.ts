@@ -12,7 +12,6 @@ import { DvmError } from "../../errors";
 import {
   type AgentWallet,
   type PendingSubmission,
-  DEFAULT_AGENT_MINT_URL,
   effectiveFundingMint,
   effectiveMints,
   isStorableJobId,
@@ -720,8 +719,8 @@ describe("agent wallet store", () => {
       ]);
     });
 
-    it("falls back to the default Coinos mint when empty", () => {
-      expect(effectiveMints({ mints: [] })).toEqual([DEFAULT_AGENT_MINT_URL]);
+    it("falls back to the default mint when empty", () => {
+      expect(effectiveMints({ mints: [] })).toEqual(["https://mint.macadamia.cash"]);
     });
   });
 
@@ -735,7 +734,7 @@ describe("agent wallet store", () => {
 
     it("returns the built-in default with source=fallback when empty", () => {
       expect(effectiveFundingMint([])).toEqual({
-        url: DEFAULT_AGENT_MINT_URL,
+        url: "https://mint.macadamia.cash",
         source: "fallback",
       });
     });
