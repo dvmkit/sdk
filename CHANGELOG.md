@@ -25,6 +25,15 @@ The Tempo close-report routes below shipped in `0.10.0`. The completed-draw refu
 
 - The public `CreditLedgerLike` interface now requires `refundDraw`. This is a breaking change for custom credit stores: implement transactional refund accounting and report enqueue before using this interface with the new SDK. The provided memory ledger remains development-only and cannot serve the admin refund route.
 
+## [0.46.1](https://github.com/dvmkit/sdk/compare/v0.46.0...v0.46.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **wallet:** move the default mint to macadamia ([#236](https://github.com/dvmkit/sdk/issues/236)) ([d3b9fee](https://github.com/dvmkit/sdk/commit/d3b9feeff6359fb67fb69e97be63b5f5ac62c030))
+* **x402:** bind cooperative drain to the requested credit's channel and recorded offer ([c407bf3](https://github.com/dvmkit/sdk/commit/c407bf3b7ef553817e6f9321fa2dfff9d7e291e7))
+* **x402:** bind cooperative refund retries to the selected channel ([295671b](https://github.com/dvmkit/sdk/commit/295671b1e49df1bc6ab3b64d0b191f3c497b3585))
+
 ## [0.46.0](https://github.com/dvmkit/sdk/compare/v0.45.0...v0.46.0) (2026-11-23)
 
 ### Breaking API changes
