@@ -2,10 +2,6 @@
 
 ## Unreleased
 
-- Changed: an agent wallet with no configured mints now funds at `https://mint.macadamia.cash` instead of `https://mint.coinos.io`, whose mint is offline. Wallets with configured mints are unaffected. To restore a seed that was funded under the old default, name that mint explicitly: `dvm wallet restore --mint https://mint.coinos.io`.
-- Fixed: a cooperative x402 drain now follows the requested credit's own recorded channel, including one recorded at another origin of the same attested DVM. If the DVM's terms no longer derive that channel, the drain refuses with `x402_channel_mismatch` and timed-withdrawal guidance before signing or reading anything. It no longer signs a refund voucher for, or resets the local cursor of, a sibling credit's channel. A credit without its own record still drains through a channel it shares with an earlier credit of that DVM, unless the local credit store tracks that earlier credit as live. Two own records across verified origins raise `x402_channel_ambiguous`.
-- Fixed: funding, corrective re-signing, `assertX402RequirementDescribesChannel` and the drain pick the batch offer that derives the recorded channel, wherever it appears in the challenge. Before, a DVM that listed a new payout offer ahead of the recorded one caused a refused top-up. `x402_batch_not_offered` still applies when the channel's chain is not offered, and `x402_channel_mismatch` when no offer on it derives the channel.
-
 ## Upgrade details
 
 - New x402 fallback funding IDs use an opaque authorization digest if the facilitator confirms payment without a transaction hash. Existing funding IDs remain valid for replay and receipt recovery. Payer-limit errors omit the wallet address. The caller-facing settlement headers retain the optional `payer` for x402 compatibility.
@@ -24,6 +20,18 @@ The Tempo close-report routes below shipped in `0.10.0`. The completed-draw refu
 ### Breaking changes
 
 - The public `CreditLedgerLike` interface now requires `refundDraw`. This is a breaking change for custom credit stores: implement transactional refund accounting and report enqueue before using this interface with the new SDK. The provided memory ledger remains development-only and cannot serve the admin refund route.
+
+## [0.46.1](https://github.com/dvmkit/sdk/compare/v0.46.0...v0.46.1) (2026-12-07)
+
+- Changed: an agent wallet with no configured mints now funds at `https://mint.macadamia.cash` instead of `https://mint.coinos.io`, whose mint is offline. Wallets with configured mints are unaffected. To restore a seed that was funded under the old default, name that mint explicitly: `dvm wallet restore --mint https://mint.coinos.io`.
+- Fixed: a cooperative x402 drain now follows the requested credit's own recorded channel, including one recorded at another origin of the same attested DVM. If the DVM's terms no longer derive that channel, the drain refuses with `x402_channel_mismatch` and timed-withdrawal guidance before signing or reading anything. It no longer signs a refund voucher for, or resets the local cursor of, a sibling credit's channel. A credit without its own record still drains through a channel it shares with an earlier credit of that DVM, unless the local credit store tracks that earlier credit as live. Two own records across verified origins raise `x402_channel_ambiguous`.
+- Fixed: funding, corrective re-signing, `assertX402RequirementDescribesChannel` and the drain pick the batch offer that derives the recorded channel, wherever it appears in the challenge. Before, a DVM that listed a new payout offer ahead of the recorded one caused a refused top-up. `x402_batch_not_offered` still applies when the channel's chain is not offered, and `x402_channel_mismatch` when no offer on it derives the channel.
+
+### Bug Fixes
+
+* **wallet:** move the default mint to macadamia ([#236](https://github.com/dvmkit/sdk/issues/236)) ([d3b9fee](https://github.com/dvmkit/sdk/commit/d3b9feeff6359fb67fb69e97be63b5f5ac62c030))
+* **x402:** bind cooperative drain to the requested credit's channel and recorded offer ([c407bf3](https://github.com/dvmkit/sdk/commit/c407bf3b7ef553817e6f9321fa2dfff9d7e291e7))
+* **x402:** bind cooperative refund retries to the selected channel ([295671b](https://github.com/dvmkit/sdk/commit/295671b1e49df1bc6ab3b64d0b191f3c497b3585))
 
 ## [0.46.0](https://github.com/dvmkit/sdk/compare/v0.45.0...v0.46.0) (2026-11-23)
 
