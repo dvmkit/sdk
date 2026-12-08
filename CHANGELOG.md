@@ -23,6 +23,13 @@ The Tempo close-report routes below shipped in `0.10.0`. The completed-draw refu
 
 - The public `CreditLedgerLike` interface now requires `refundDraw`. This is a breaking change for custom credit stores: implement transactional refund accounting and report enqueue before using this interface with the new SDK. The provided memory ledger remains development-only and cannot serve the admin refund route.
 
+## [0.46.2](https://github.com/dvmkit/sdk/compare/v0.46.1...v0.46.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **cashu:** back off the keyset-expiry check when a mint is unreachable ([#237](https://github.com/dvmkit/sdk/issues/237)) ([42b8f6b](https://github.com/dvmkit/sdk/commit/42b8f6b2e27d2c7a9dcfa66ded78cbd8072918f6))
+
 ## [0.46.1](https://github.com/dvmkit/sdk/compare/v0.46.0...v0.46.1) (2026-12-07)
 
 - Changed: an agent wallet with no configured mints now funds at `https://mint.macadamia.cash` instead of `https://mint.coinos.io`, whose mint is offline. Wallets with configured mints are unaffected. To restore a seed that was funded under the old default, name that mint explicitly: `dvm wallet restore --mint https://mint.coinos.io`.
