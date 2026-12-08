@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: a DVM holding Cashu rows from an unreachable mint no longer retries that mint every 30 seconds. The keyset-expiry check now waits a minute after a failure, doubling to an hour, and resumes once the mint answers. Payments still contact the mint immediately, and no rows are dropped during the outage.
+
 ## Upgrade details
 
 - New x402 fallback funding IDs use an opaque authorization digest if the facilitator confirms payment without a transaction hash. Existing funding IDs remain valid for replay and receipt recovery. Payer-limit errors omit the wallet address. The caller-facing settlement headers retain the optional `payer` for x402 compatibility.
